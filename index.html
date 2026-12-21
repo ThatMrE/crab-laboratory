@@ -5,8 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crab Lab &mdash; A Lab That Fits Your Shell</title>
   <meta name="description" content="Crab Lab is open-source science at every scale — from a freeze-dried lab-in-a-box on your desk ($40) to a solar shipping-container lab in the field ($100k). Ships anywhere. No cold chain. Open BOM.">
+  <link rel="canonical" href="https://crablaboratory.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Crab Laboratory">
+  <meta property="og:url" content="https://crablaboratory.com/">
   <meta property="og:title" content="Crab Lab — A Lab That Fits Your Shell">
   <meta property="og:description" content="Real hands-on biology at every scale: the Box, the Bench, the Container. Freeze-dried, just-add-water, shippable anywhere.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Crab Lab — A Lab That Fits Your Shell">
+  <meta name="twitter:description" content="Real hands-on biology at every scale: the Box, the Bench, the Container. Freeze-dried, just-add-water, shippable anywhere.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -14,6 +22,11 @@
     :root {
       --orange: #e85d04;
       --orange-light: #f77f00;
+      /* Darkened only where small text or white type needs WCAG AA. */
+      --orange-fill: #c2410c;
+      --orange-ink: #9a3b00;
+      --orange-display: #d45103;
+      --teal-ink: #1d7268;
       --sand: #f4e4c1;
       --sand2: #ede0c4;
       --earth: #6b4226;
@@ -62,21 +75,21 @@
       color: rgba(244,228,193,0.65); font-family: 'Space Mono', monospace; transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--orange-light); }
-    .nav-cta { background: var(--orange) !important; color: white !important; padding: 0.5rem 1.2rem; font-weight: 700 !important; }
-    .nav-cta:hover { background: var(--orange-light) !important; }
+    .nav-cta { background: var(--orange-fill) !important; color: white !important; padding: 0.5rem 1.2rem; font-weight: 700 !important; }
+    .nav-cta:hover { background: var(--orange-ink) !important; }
 
     /* ── HERO ── */
     .hero { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 0.95fr;
       align-items: center; gap: 4rem; padding: 9rem 3rem 5rem; max-width: 1300px; margin: 0 auto; }
     .hero-eyebrow {
       font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--orange); margin-bottom: 1.25rem;
+      text-transform: uppercase; color: var(--orange-ink); margin-bottom: 1.25rem;
       display: flex; align-items: center; gap: 0.5rem;
     }
     .hero-eyebrow::before { content: ''; display: inline-block; width: 20px; height: 2px; background: var(--orange); }
     .hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); font-weight: 700; line-height: 1.04;
       letter-spacing: -0.02em; color: var(--dark); margin-bottom: 1.5rem; }
-    .hero h1 em { font-style: normal; color: var(--orange); }
+    .hero h1 em { font-style: normal; color: var(--orange-display); }
     .hero-desc { font-size: 1.05rem; color: var(--muted); line-height: 1.75; max-width: 480px; margin-bottom: 2.25rem; }
     .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 
@@ -84,10 +97,10 @@
       display: inline-block; padding: 0.9rem 2rem; font-family: 'Space Mono', monospace;
       font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.2s;
     }
-    .btn-primary { background: var(--orange); color: white; box-shadow: 0 4px 20px rgba(232,93,4,0.25); }
-    .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(232,93,4,0.35); }
+    .btn-primary { background: var(--orange-fill); color: white; box-shadow: 0 4px 20px rgba(232,93,4,0.25); }
+    .btn-primary:hover { background: var(--orange-ink); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(232,93,4,0.35); }
     .btn-outline { background: transparent; color: var(--dark); border: 2px solid rgba(26,15,5,0.25); }
-    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+    .btn-outline:hover { border-color: var(--orange-ink); color: var(--orange-ink); }
 
     /* hero box visual */
     .hero-visual { position: relative; }
@@ -108,16 +121,16 @@
     .box-art .vial.g::after { background: #6bbf59; }
     .box-art .vial.o::after { background: var(--orange); }
     .box-art .vial.t::after { background: var(--teal); }
-    .box-art .stamp { position: absolute; top: 42%; right: 1rem; border: 2px solid rgba(244,228,193,0.8);
-      color: rgba(244,228,193,0.9); font-family:'Space Mono',monospace; font-size: 0.5rem; letter-spacing: 0.12em;
+    .box-art .stamp { position: absolute; top: 42%; right: 1rem; border: 2px solid var(--dark);
+      background: rgba(253,250,245,0.94); color: var(--dark); font-family:'Space Mono',monospace; font-size: 0.5rem; letter-spacing: 0.12em;
       padding: 0.25rem 0.4rem; transform: rotate(-8deg); text-transform: uppercase; z-index: 3; text-align:center; }
     .hero-badge { position: absolute; bottom: -1.4rem; left: -1.4rem; background: var(--dark);
       color: var(--orange-light); padding: 1rem 1.4rem; font-family: 'Space Mono', monospace; }
     .hero-badge .badge-num { font-size: 1.9rem; font-weight: 700; line-height: 1; color: var(--orange-light); }
-    .hero-badge .badge-label { font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244,228,193,0.5); margin-top: 0.2rem; }
+    .hero-badge .badge-label { font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244,228,193,0.86); margin-top: 0.2rem; }
 
     /* ── TICKER ── */
-    .ticker-wrap { background: var(--orange); overflow: hidden; padding: 0.75rem 0; }
+    .ticker-wrap { background: var(--orange-fill); overflow: hidden; padding: 0.75rem 0; }
     .ticker { display: flex; animation: ticker 32s linear infinite; white-space: nowrap; }
     .ticker span { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: white; padding: 0 2.5rem; letter-spacing: 0.1em; }
     @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
@@ -125,7 +138,7 @@
     /* ── SECTION SCAFFOLD ── */
     section { padding: 6rem 3rem; }
     .section-eyebrow { font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--orange); margin-bottom: 0.75rem; }
+      text-transform: uppercase; color: var(--orange-ink); margin-bottom: 0.75rem; }
     .on-dark .section-eyebrow { color: var(--orange-light); }
     .section-title { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.25rem; }
     .section-lead { font-size: 1.05rem; color: var(--muted); max-width: 640px; line-height: 1.75; }
@@ -139,17 +152,17 @@
       padding: 2rem 1.75rem; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
     .scale-card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(26,15,5,0.12); }
     .scale-card .tier-ico { font-size: 2.4rem; margin-bottom: 0.75rem; }
-    .scale-card .tier-name { font-family:'Space Mono',monospace; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.4rem; }
+    .scale-card .tier-name { font-family:'Space Mono',monospace; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-ink); margin-bottom: 0.4rem; }
     .scale-card h3 { font-size: 1.5rem; font-weight: 700; color: var(--dark); margin-bottom: 0.2rem; letter-spacing: -0.01em; }
     .scale-card .tier-who { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.1rem; }
     .scale-card .tier-price { font-family:'Space Mono',monospace; font-size: 1.6rem; font-weight: 700; color: var(--dark); line-height: 1; }
     .scale-card .tier-unit { font-size: 0.72rem; color: var(--muted); font-family:'Space Mono',monospace; margin-bottom: 1.1rem; }
     .scale-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.25rem; }
     .scale-card li { font-size: 0.84rem; color: var(--text); padding-left: 1.1rem; position: relative; line-height: 1.45; }
-    .scale-card li::before { content: '\2192'; position: absolute; left: 0; color: var(--orange); }
-    .scale-card .tier-foot { margin-top: auto; font-family:'Space Mono',monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+    .scale-card li::before { content: '\2192'; position: absolute; left: 0; color: var(--orange-ink); }
+    .scale-card .tier-foot { margin-top: auto; font-family:'Space Mono',monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); }
     .scale-card.feature { border-top-color: var(--teal); box-shadow: 0 12px 40px rgba(42,157,143,0.14); }
-    .scale-card.feature .tier-name, .scale-card.feature li::before, .scale-card.feature .tier-foot { color: var(--teal); }
+    .scale-card.feature .tier-name, .scale-card.feature li::before, .scale-card.feature .tier-foot { color: var(--teal-ink); }
 
     /* ── BOX / BOM ── */
     .box-two { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
@@ -158,7 +171,7 @@
       padding: 0.9rem 1.2rem; background: var(--white); border: 1px solid rgba(26,15,5,0.1); border-left: 3px solid var(--orange); }
     .bom-row h4 { font-size: 0.9rem; font-weight: 600; color: var(--dark); }
     .bom-row .bom-desc { font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
-    .bom-row .bom-amt { font-family: 'Space Mono', monospace; font-size: 0.95rem; font-weight: 700; color: var(--orange); white-space: nowrap; }
+    .bom-row .bom-amt { font-family: 'Space Mono', monospace; font-size: 0.95rem; font-weight: 700; color: var(--orange-ink); white-space: nowrap; }
     .bom-total { background: var(--dark); color: var(--sand); padding: 1.3rem 1.2rem; display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem; }
     .bom-total h4 { font-family:'Space Mono',monospace; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
     .bom-total .total-num { font-family:'Space Mono',monospace; font-size: 1.5rem; font-weight: 700; color: var(--orange-light); }
@@ -167,7 +180,7 @@
     .why-box h3 { font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 0.75rem; }
     .why-box p { font-size: 0.92rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
     .why-box .callout { background: rgba(42,157,143,0.09); border-left: 3px solid var(--teal); padding: 1rem 1.2rem; margin-top: 1.25rem; }
-    .why-box .callout strong { color: #1d7268; }
+    .why-box .callout strong { color: var(--teal-ink); }
     .why-box .callout p { font-size: 0.86rem; margin: 0; color: rgba(26,15,5,0.72); }
     /* Scan-to-start QR card */
     .scan-strip { display: flex; align-items: center; gap: 2rem; margin-top: 2.5rem; padding: 1.75rem 2rem;
@@ -176,18 +189,18 @@
       box-shadow: 0 8px 26px rgba(26,15,5,0.14); border: 1px solid rgba(26,15,5,0.06); display: block; }
     .scan-qr svg { width: 168px; height: 168px; display: block; }
     .scan-copy { flex: 1 1 260px; }
-    .scan-copy .scan-eyebrow { font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.4rem; }
+    .scan-copy .scan-eyebrow { font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange-ink); margin-bottom: 0.4rem; }
     .scan-copy h3 { font-size: 1.5rem; font-weight: 700; color: var(--dark); letter-spacing: -0.01em; margin-bottom: 0.5rem; }
     .scan-copy p { font-size: 0.92rem; color: var(--muted); line-height: 1.7; margin-bottom: 0.9rem; max-width: 430px; }
-    .scan-url { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700; color: var(--orange); }
-    .scan-url:hover { color: var(--orange-light); }
+    .scan-url { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700; color: var(--orange-ink); }
+    .scan-url:hover { color: var(--orange-fill); }
     @media (max-width: 560px) { .scan-strip { gap: 1.25rem; padding: 1.5rem; } .scan-qr svg { width: 148px; height: 148px; } }
 
     /* ── SUBSCRIPTION / CADENCE ── */
     .sub-band { background: var(--sand2); border-top: 1px solid rgba(26,15,5,0.1); border-bottom: 1px solid rgba(26,15,5,0.1); }
     .months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem; }
     .month { background: var(--white); border: 1px solid rgba(26,15,5,0.1); padding: 1.5rem 1.4rem; }
-    .month .m-num { font-family:'Space Mono',monospace; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.5rem; }
+    .month .m-num { font-family:'Space Mono',monospace; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-ink); margin-bottom: 0.5rem; }
     .month h4 { font-size: 0.98rem; font-weight: 700; color: var(--dark); margin-bottom: 0.35rem; }
     .month p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
 
@@ -197,12 +210,12 @@
       border-top: 3px solid rgba(232,93,4,0.5); transition: transform 0.2s, box-shadow 0.2s; }
     .kit-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(26,15,5,0.1); border-top-color: var(--orange); }
     .kit-card .kit-name { font-size: 1.1rem; font-weight: 700; color: var(--dark); }
-    .kit-card .kit-tag { font-family:'Space Mono',monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin: 0.3rem 0 0.9rem; }
+    .kit-card .kit-tag { font-family:'Space Mono',monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-ink); margin: 0.3rem 0 0.9rem; }
     .kit-card .kit-price { font-family:'Space Mono',monospace; font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 0.75rem; }
     .kit-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
     .kit-card .kit-lesson { font-size: 0.8rem; color: var(--text); border-top: 1px solid rgba(26,15,5,0.1); padding-top: 0.9rem; margin-top: auto; }
-    .kit-card .kit-lesson b { color: var(--orange); }
-    .kit-card a.kit-link { font-family:'Space Mono',monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); margin-top: 0.9rem; }
+    .kit-card .kit-lesson b { color: var(--orange-ink); }
+    .kit-card a.kit-link { font-family:'Space Mono',monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); margin-top: 0.9rem; }
     .kit-card a.kit-link:hover { text-decoration: underline; }
 
     /* ── CONTAINER ── */
@@ -211,26 +224,26 @@
     .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
     .stat-item { border-top: 2px solid rgba(232,93,4,0.4); padding-top: 1rem; }
     .stat-num { font-family: 'Space Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--orange-light); line-height: 1; margin-bottom: 0.3rem; }
-    .stat-label { font-size: 0.78rem; color: rgba(244,228,193,0.5); font-family: 'Space Mono', monospace; letter-spacing: 0.06em; line-height: 1.4; }
+    .stat-label { font-size: 0.78rem; color: rgba(244,228,193,0.86); font-family: 'Space Mono', monospace; letter-spacing: 0.06em; line-height: 1.4; }
     .container-two { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem; }
     .budget-items { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; }
     .budget-item { display: flex; align-items: baseline; justify-content: space-between; padding: 1rem 1.2rem;
       background: rgba(244,228,193,0.06); border: 1px solid rgba(232,93,4,0.15); border-left: 3px solid var(--orange); gap: 1rem; }
     .budget-item h4 { font-size: 0.88rem; font-weight: 600; color: var(--sand); }
-    .budget-item .budget-desc { font-size: 0.72rem; color: rgba(244,228,193,0.5); margin-top: 0.15rem; }
+    .budget-item .budget-desc { font-size: 0.72rem; color: rgba(244,228,193,0.86); margin-top: 0.15rem; }
     .budget-item .budget-amount { font-family: 'Space Mono', monospace; font-size: 0.95rem; font-weight: 700; color: var(--orange-light); white-space: nowrap; }
 
     /* ── CURRICULUM ── */
-    .curric { background: var(--orange); color: white; }
+    .curric { background: var(--orange-fill); color: white; }
     .curric .section-title, .curric .section-lead { color: white; }
     .curric .section-lead { opacity: 0.92; }
-    .curric-cta { display: inline-block; background: white; color: var(--orange); padding: 0.85rem 1.9rem;
+    .curric-cta { display: inline-block; background: white; color: var(--orange-ink); padding: 0.85rem 1.9rem;
       font-family:'Space Mono',monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 1.75rem; transition: all 0.2s; }
     .curric-cta:hover { background: var(--dark); color: var(--orange-light); }
     .curric-ctas { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 1.75rem; }
     .curric-ctas .curric-cta { margin-top: 0; }
-    .curric-cta.alt { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.55); }
-    .curric-cta.alt:hover { background: white; color: var(--orange); border-color: white; }
+    .curric-cta.alt { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.92); }
+    .curric-cta.alt:hover { background: white; color: var(--orange-ink); border-color: white; }
 
     /* ── CTA / FOOTER ── */
     .cta-section { background: var(--dark); color: var(--sand); padding: 7rem 3rem; text-align: center; }
@@ -242,11 +255,11 @@
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
     .footer-logo { font-family: 'Space Mono', monospace; font-size: 0.9rem; font-weight: 700; color: var(--orange-light); letter-spacing: 0.06em; }
     .footer-links { display: flex; gap: 2rem; list-style: none; }
-    .footer-links a { font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(244,228,193,0.3); transition: color 0.2s; }
+    .footer-links a { font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(244,228,193,0.86); transition: color 0.2s; }
     .footer-links a:hover { color: var(--orange-light); }
 
     .note { font-size: 0.75rem; color: var(--muted); font-family:'Space Mono',monospace; margin-top: 1.5rem; line-height: 1.6; }
-    .on-dark .note { color: rgba(244,228,193,0.4); }
+    .on-dark .note { color: rgba(244,228,193,0.86); }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 1000px) {
@@ -260,6 +273,28 @@
       .nav-links a.nav-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1.5rem; }
       footer { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ticker-wrap { overflow: visible; }
+      .ticker { animation: none; flex-wrap: wrap; white-space: normal; justify-content: center; row-gap: 0.35rem; }
+      .ticker span:nth-child(n+7) { display: none; }
+      .btn-primary:hover, .scale-card:hover, .kit-card:hover { transform: none; }
+    }
+    .skip-link {
+      position: absolute; left: 1rem; top: -4rem; z-index: 200;
+      background: var(--white); color: var(--dark); padding: 0.55rem 0.9rem;
+      font-family: 'Space Mono', monospace; font-size: 0.72rem; font-weight: 700;
+    }
+    .skip-link:focus { top: 0.75rem; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    a:focus-visible, .btn:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px var(--orange-ink);
+    }
     @media (max-width: 600px) {
       .months { grid-template-columns: 1fr; }
       .stat-row { grid-template-columns: 1fr; }
@@ -269,8 +304,10 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- NAV -->
-  <nav>
+  <nav aria-label="Primary">
     <span class="nav-logo">&#x1F980; Crab Lab</span>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
@@ -282,6 +319,7 @@
     </ul>
   </nav>
 
+  <main id="main">
   <!-- HERO -->
   <div style="background:var(--sand);">
     <div class="hero">
@@ -299,7 +337,7 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="box-art">
+        <div class="box-art" aria-hidden="true">
           <div class="flap"></div>
           <div class="tape"></div>
           <div class="crab-big">&#x1F980;</div>
@@ -315,7 +353,7 @@
   </div>
 
   <!-- TICKER -->
-  <div class="ticker-wrap">
+  <div class="ticker-wrap" aria-hidden="true">
     <div class="ticker">
       <span>&#x1F980; A LAB THAT FITS YOUR SHELL</span>
       <span>&#x1F4E6; FREEZE-DRIED &middot; JUST ADD WATER</span>
@@ -350,7 +388,7 @@
         <div class="why-box">
           <h3>Open by Default &#x1F4C4;</h3>
           <p>Every scale of Crab Lab &mdash; the Box, the Bench, the Container &mdash; ships with an open bill of materials and design files. This isn&rsquo;t gatekeeping science; it&rsquo;s recognizing that the best innovations come from communities iterating together.</p>
-          <p>We stand on the shoulders of pioneers like <strong><a href="https://www.betabox.com/" target="_blank" rel="noopener" style="color:var(--orange-light); text-decoration:underline;">Betabox Labs</a></strong>, who proved that makerspaces could incubate biotech, and the incredible work of teams like <strong><a href="https://www.the-odin.com/" target="_blank" rel="noopener" style="color:var(--orange-light); text-decoration:underline;">The ODIN</a></strong> and <strong><a href="https://www.mybiobits.org/" target="_blank" rel="noopener" style="color:var(--orange-light); text-decoration:underline;">BioBits</a></strong>, who showed that freeze-dried, accessible biotech is possible.</p>
+          <p>We stand on the shoulders of pioneers like <strong><a href="https://www.betabox.com/" target="_blank" rel="noopener noreferrer" style="color:var(--orange-ink); text-decoration:underline;">Betabox Labs<span class="sr-only"> (opens in a new tab)</span></a></strong>, who proved that makerspaces could incubate biotech, and the incredible work of teams like <strong><a href="https://www.the-odin.com/" target="_blank" rel="noopener noreferrer" style="color:var(--orange-ink); text-decoration:underline;">The ODIN<span class="sr-only"> (opens in a new tab)</span></a></strong> and <strong><a href="https://www.mybiobits.org/" target="_blank" rel="noopener noreferrer" style="color:var(--orange-ink); text-decoration:underline;">BioBits<span class="sr-only"> (opens in a new tab)</span></a></strong>, who showed that freeze-dried, accessible biotech is possible.</p>
         </div>
       </div>
     </div>
@@ -537,7 +575,7 @@
           <div class="kit-price">from $59 &middot; complete kit ~$169</div>
           <p>Real CRISPR on non-pathogenic E.&nbsp;coli at home. Ships freeze-dried with Cas9, guide RNA, template DNA, cells, plates &amp; reagents &mdash; room-temperature stable.</p>
           <div class="kit-lesson"><b>Lesson:</b> a complete, real experiment can ship for the price of a game.</div>
-          <a class="kit-link" href="https://www.the-odin.com/" target="_blank" rel="noopener">the-odin.com &rarr;</a>
+          <a class="kit-link" href="https://www.the-odin.com/" target="_blank" rel="noopener noreferrer">the-odin.com<span class="sr-only"> (opens in a new tab)</span> &rarr;</a>
         </div>
 
         <div class="kit-card">
@@ -546,7 +584,7 @@
           <div class="kit-price">&lt; $100 / 30-student class &middot; ~10&cent;/reaction</div>
           <p>Peer-reviewed freeze-dried, cell-free biology (<em>Science Advances</em>, 2018). Just add water to express fluorescent proteins &mdash; no equipment, no training.</p>
           <div class="kit-lesson"><b>Lesson:</b> freeze-dried cell-free is the cheapest path to classroom scale.</div>
-          <a class="kit-link" href="https://www.mybiobits.org/" target="_blank" rel="noopener">mybiobits.org &rarr;</a>
+          <a class="kit-link" href="https://www.mybiobits.org/" target="_blank" rel="noopener noreferrer">mybiobits.org<span class="sr-only"> (opens in a new tab)</span> &rarr;</a>
         </div>
 
         <div class="kit-card">
@@ -555,7 +593,7 @@
           <div class="kit-price">kits from $33 &middot; DNA Playground from $538</div>
           <p>Guided app-driven kits and a miniature all-in-one lab (incubate, engineer, measure) built for first-timers and classrooms.</p>
           <div class="kit-lesson"><b>Lesson:</b> a friendly on-ramp &amp; a tiny lab beats a scary bench.</div>
-          <a class="kit-link" href="https://amino.bio/" target="_blank" rel="noopener">amino.bio &rarr;</a>
+          <a class="kit-link" href="https://amino.bio/" target="_blank" rel="noopener noreferrer">amino.bio<span class="sr-only"> (opens in a new tab)</span> &rarr;</a>
         </div>
 
         <div class="kit-card">
@@ -564,7 +602,7 @@
           <div class="kit-price">$29.95/mo &middot; one build + video monthly</div>
           <p>The gold standard for the box format: one build a month, a video that teaches it, momentum by design. Engineering, not biology &mdash; but the model is the template.</p>
           <div class="kit-lesson"><b>Lesson:</b> a monthly box + video builds a habit, not a one-off.</div>
-          <a class="kit-link" href="https://www.crunchlabs.com/" target="_blank" rel="noopener">crunchlabs.com &rarr;</a>
+          <a class="kit-link" href="https://www.crunchlabs.com/" target="_blank" rel="noopener noreferrer">crunchlabs.com<span class="sr-only"> (opens in a new tab)</span> &rarr;</a>
         </div>
 
         <div class="kit-card">
@@ -573,7 +611,7 @@
           <div class="kit-price">~$18.50&ndash;24/mo</div>
           <p>Age-tiered monthly STEM crates that nail packaging, instructions and progression for kids 6&ndash;16. Proof the subscription model scales.</p>
           <div class="kit-lesson"><b>Lesson:</b> age-tiered progression keeps learners coming back.</div>
-          <a class="kit-link" href="https://www.kiwico.com/" target="_blank" rel="noopener">kiwico.com &rarr;</a>
+          <a class="kit-link" href="https://www.kiwico.com/" target="_blank" rel="noopener noreferrer">kiwico.com<span class="sr-only"> (opens in a new tab)</span> &rarr;</a>
         </div>
 
         <div class="kit-card">
@@ -582,7 +620,7 @@
           <div class="kit-price">pGLO ~$150 &middot; Lab-in-a-Box Kit 2&times; see minipcr.com</div>
           <p>The trusted classroom standard (pGLO transformation, protein chromatography) and pocket-sized real instruments &mdash; how the Box graduates to the Bench. Their <strong>Lab-in-a-Box Kit</strong> pairs a real thermal cycler and gel setup for two students at once.</p>
           <div class="kit-lesson"><b>Lesson:</b> a clear ladder from just-add-water to real instruments.</div>
-          <a class="kit-link" href="https://www.minipcr.com/product/minipcr-lab-in-a-box-kit-2-x/" target="_blank" rel="noopener">minipcr.com/lab-in-a-box &rarr;</a>
+          <a class="kit-link" href="https://www.minipcr.com/product/minipcr-lab-in-a-box-kit-2-x/" target="_blank" rel="noopener noreferrer">minipcr.com/lab-in-a-box<span class="sr-only"> (opens in a new tab)</span> &rarr;</a>
         </div>
 
         <div class="kit-card">
@@ -591,7 +629,7 @@
           <div class="kit-price">Bento Lab &middot; see bento.bio for pricing</div>
           <p>A pocket-sized, all-in-one molecular biology lab &mdash; PCR thermocycler, centrifuge, gel electrophoresis and UV transilluminator in one device, built for the field and the classroom alike.</p>
           <div class="kit-lesson"><b>Lesson:</b> real instruments can be small, portable, and built for anywhere.</div>
-          <a class="kit-link" href="https://bento.bio/" target="_blank" rel="noopener">bento.bio &rarr;</a>
+          <a class="kit-link" href="https://bento.bio/" target="_blank" rel="noopener noreferrer">bento.bio<span class="sr-only"> (opens in a new tab)</span> &rarr;</a>
         </div>
 
       </div>
@@ -609,7 +647,7 @@
 
       <div class="container-two">
         <div>
-          <div class="container-viz">
+          <div class="container-viz" aria-hidden="true">
             <div style="display:flex; gap:0.5rem; justify-content:center;">
               <div style="width:90px; height:52px; background:#1a2a4a; border:1px solid #2a3a5a; transform:perspective(100px) rotateX(15deg);">
                 <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; padding:4px; height:100%;">
@@ -643,7 +681,7 @@
                 <div style="font-size:2.5rem; opacity:0.4;">&#x1F980;</div>
               </div>
             </div>
-            <div style="position:absolute; top:0.75rem; right:0.75rem; background:var(--orange); color:white; font-family:'Space Mono',monospace; font-size:0.55rem; letter-spacing:0.1em; padding:0.3rem 0.6rem; text-transform:uppercase;">Open Source</div>
+            <div style="position:absolute; top:0.75rem; right:0.75rem; background:var(--orange-fill); color:white; font-family:'Space Mono',monospace; font-size:0.55rem; letter-spacing:0.1em; padding:0.3rem 0.6rem; text-transform:uppercase;">Open Source</div>
           </div>
           <div class="stat-row">
             <div class="stat-item"><div class="stat-num">3.5B</div><div class="stat-label">People in underserved regions worldwide</div></div>
@@ -672,15 +710,15 @@
   <!-- CURRICULUM -->
   <section id="curriculum" class="curric">
     <div class="wrap">
-      <p class="section-eyebrow" style="color:rgba(255,255,255,0.8);">The Curriculum</p>
+      <p class="section-eyebrow" style="color:#fff;">The Curriculum</p>
       <h2 class="section-title" style="max-width:640px;">Learn the skills &mdash; and find a bench to use them on.</h2>
       <p class="section-lead">A box of reagents is nothing until you know what to do with it. Crab Lab pairs every scale with an
       open, navigable curriculum &mdash; the <strong>Biotech Skill Tree</strong>: 59 skills from sterile technique to
       CRISPR, protein purification, lab automation and bio-AI, each with protocols, videos and hands-on kits. And when a
       box or bench isn&rsquo;t enough, the built-in map finds a <strong>community lab near you</strong> for equipment and space.</p>
       <div class="curric-ctas">
-        <a class="curric-cta" href="https://biotech-skill-tree.netlify.app/" target="_blank" rel="noopener">Explore the Skill Tree &rarr;</a>
-        <a class="curric-cta alt" href="https://biotech-skill-tree.netlify.app/labs" target="_blank" rel="noopener">&#x2316; Find a Lab Near You &rarr;</a>
+        <a class="curric-cta" href="https://biotech-skill-tree.netlify.app/" target="_blank" rel="noopener noreferrer">Explore the Skill Tree<span class="sr-only"> (opens in a new tab)</span> &rarr;</a>
+        <a class="curric-cta alt" href="https://biotech-skill-tree.netlify.app/labs" target="_blank" rel="noopener noreferrer">&#x2316; Find a Lab Near You<span class="sr-only"> (opens in a new tab)</span> &rarr;</a>
       </div>
     </div>
   </section>
@@ -691,9 +729,10 @@
     <p>Whether you want a box on your desk, a kit for your classroom, or a container for your community &mdash; let&rsquo;s build it, fund it, or open-source it together.</p>
     <div class="cta-btns">
       <a href="mailto:hello@biopunklab.com" class="btn btn-primary">Get Involved &rarr;</a>
-      <a href="#box" class="btn" style="background:rgba(244,228,193,0.1); color:var(--sand); border:1px solid rgba(244,228,193,0.2);">Open the Box</a>
+      <a href="#box" class="btn" style="background:rgba(244,228,193,0.1); color:var(--sand); border:1px solid rgba(244,228,193,0.55);">Open the Box</a>
     </div>
   </div>
+  </main>
 
   <!-- FOOTER -->
   <footer>
@@ -704,11 +743,11 @@
       <li><a href="#box">Lab in a Box</a></li>
       <li><a href="#kits">Kit Makers</a></li>
       <li><a href="#container">The Container</a></li>
-      <li><a href="https://biotech-skill-tree.netlify.app/" target="_blank" rel="noopener">Curriculum</a></li>
-      <li><a href="https://biotech-skill-tree.netlify.app/labs" target="_blank" rel="noopener">Find a Lab</a></li>
+      <li><a href="https://biotech-skill-tree.netlify.app/" target="_blank" rel="noopener noreferrer">Curriculum<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="https://biotech-skill-tree.netlify.app/labs" target="_blank" rel="noopener noreferrer">Find a Lab<span class="sr-only"> (opens in a new tab)</span></a></li>
       <li><a href="mailto:hello@biopunklab.com">Contact</a></li>
     </ul>
-    <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:rgba(244,228,193,0.25); letter-spacing:0.05em;">&copy; 2026 Crab Laboratory &middot; Open Source</span>
+    <span style="font-family:'Space Mono',monospace; font-size:0.65rem; color:rgba(244,228,193,0.86); letter-spacing:0.05em;">&copy; 2026 Crab Laboratory &middot; Open Source</span>
   </footer>
 
 </body>
